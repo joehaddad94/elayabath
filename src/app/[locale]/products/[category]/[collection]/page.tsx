@@ -8,7 +8,8 @@ import { JsonLd } from "@/components/JsonLd/JsonLd";
 import { PhotoBand } from "@/components/PhotoBand/PhotoBand";
 import { ProductGrid } from "@/components/ProductGrid/ProductGrid";
 import { SectionHead } from "@/components/SectionHead/SectionHead";
-import { getCollection, getCollections } from "@/lib/catalogue";
+import { SeriesSection } from "@/components/SeriesSection/SeriesSection";
+import { getCollection, getCollectionSeries, getCollections } from "@/lib/catalogue";
 import { format } from "@/lib/i18n";
 import { LOCALES, isLocale } from "@/lib/i18n/config";
 import { categoryBand, categoryBanner } from "@/lib/imagery";
@@ -50,6 +51,7 @@ export async function generateMetadata({
 /**
  * One collection: its products, always as a grid, even when there is only
  * one. Each card opens the product's own page, whose address is unchanged.
+ * Below them, the rest of its series in other categories, where there is any.
  */
 export default async function CollectionPage({
   params,
@@ -60,10 +62,11 @@ export default async function CollectionPage({
   if (!isLocale(rawLocale)) notFound();
   const locale = rawLocale;
 
-  const [found, t, siblings] = await Promise.all([
+  const [found, t, siblings, series] = await Promise.all([
     getCollection(category, slug),
     getSiteDictionary(locale),
     getCollections(category),
+    getCollectionSeries(category, slug),
   ]);
   if (!found) notFound();
   const { collection, products } = found;
@@ -110,6 +113,8 @@ export default async function CollectionPage({
           <ProductGrid products={products} locale={locale} t={t} priorityCount={4} />
         </Container>
       </Section>
+
+      {series && series.groups.length > 0 && <SeriesSection series={series} locale={locale} t={t} />}
 
       <PhotoBand
         image={categoryBand(collection.categorySlug)}

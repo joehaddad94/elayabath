@@ -29,6 +29,7 @@ import {
   type CatalogueMeta,
   type Category,
   type Collection,
+  type CollectionSeries,
   type Finish,
   type FinishFamily,
   type Product,
@@ -384,6 +385,41 @@ export async function getCollection(
   const products = page.products.map(toProduct);
   const cover = page.products.find((p) => p.image)?.image ?? null;
   return { collection: toCollection({ ...page, cover, count: products.length }), products };
+}
+
+/** How many products of each other collection a series section shows. */
+export const SERIES_PRODUCTS = 4;
+
+/** The rest of a collection's series, for its page. Undefined when the
+ *  collection is not on the site. */
+export async function getCollectionSeries(
+  categorySlug: string,
+  slug: string,
+): Promise<CollectionSeries | undefined> {
+  "use cache";
+  cacheLife("max");
+  cacheTag(tags.collections, tags.categories, tags.products);
+
+  const { data, error } = await publicClient().rpc("collection_series", {
+    p_category: categorySlug,
+    p_slug: slug,
+    p_limit: SERIES_PRODUCTS,
+  });
+  if (error) fail(`series ${categorySlug}/${slug}`, error);
+  if (!data) return undefined;
+  const series = data as unknown as {
+    series: string;
+    groups: Array<Omit<CollectionSeries["groups"][number], "products"> & {
+      products: Array<{ slug: string; sku: string; type: string | null; image: StoredImage | null }>;
+    }>;
+  };
+  return {
+    name: series.series,
+    groups: series.groups.map((g) => ({
+      ...g,
+      products: g.products.map((p) => ({ ...p, image: p.image ? toImage(p.image) : null })),
+    })),
+  };
 }
 
 /* ── categories ─────────────────────────────────────────────────────── */

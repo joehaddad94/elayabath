@@ -101,6 +101,22 @@ export interface Collection {
   count: number;
 }
 
+/** A collection page's "Complete the look": the other collections of its
+ *  series (FLUX in Showers, FLUX in Accessories), a few products each. */
+export interface CollectionSeries {
+  /** The series' name as the page shows it, e.g. FLUX. */
+  name: string;
+  groups: Array<{
+    slug: string;
+    name: string;
+    categorySlug: string;
+    categoryName: string;
+    /** All its products on the site; `products` holds only the first few. */
+    count: number;
+    products: Array<{ slug: string; sku: string; type: string | null; image: ProductImage | null }>;
+  }>;
+}
+
 export interface ProductImage {
   src: string;
   width: number;

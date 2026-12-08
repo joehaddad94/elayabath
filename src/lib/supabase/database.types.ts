@@ -89,6 +89,7 @@ export type Database = {
           id: string
           image_path: string | null
           name: string
+          series: string
           slug: string
           updated_at: string
           updated_by: string | null
@@ -100,6 +101,7 @@ export type Database = {
           id?: string
           image_path?: string | null
           name: string
+          series?: string
           slug: string
           updated_at?: string
           updated_by?: string | null
@@ -111,6 +113,7 @@ export type Database = {
           id?: string
           image_path?: string | null
           name?: string
+          series?: string
           slug?: string
           updated_at?: string
           updated_by?: string | null
@@ -1093,6 +1096,10 @@ export type Database = {
       collection_cards: { Args: { p_category?: string }; Returns: Json }
       collection_page: {
         Args: { p_category: string; p_slug: string }
+        Returns: Json
+      }
+      collection_series: {
+        Args: { p_category: string; p_limit?: number; p_slug: string }
         Returns: Json
       }
       collection_slug: { Args: { p_name: string }; Returns: string }

@@ -14,7 +14,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ id:
   const { supabase } = await requireStaff();
 
   const [{ data: collection }, { data: products }] = await Promise.all([
-    supabase.from("collections").select("id, name, slug, description, image_path, category_id, categories(name, slug)").eq("id", id).maybeSingle(),
+    supabase.from("collections").select("id, name, slug, description, series, image_path, category_id, categories(name, slug)").eq("id", id).maybeSingle(),
     supabase
       .from("admin_products")
       .select("id, sku, name, status, image_path")
@@ -47,6 +47,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ id:
             name: collection.name,
             slug: collection.slug,
             description: collection.description,
+            series: collection.series,
             image_path: collection.image_path,
           },
         }}
