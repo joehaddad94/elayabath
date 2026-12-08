@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { listLink } from "@/lib/admin/links";
+import { nearDuplicates } from "@/lib/admin/near-duplicates";
 import { requireStaff } from "@/lib/admin/session";
 import styles from "../../admin.module.css";
 import { GroupProducts, NewCollectionForm } from "./CollectionForms";
@@ -16,13 +17,17 @@ export default async function CollectionsPage() {
   const { supabase } = await requireStaff();
   const [categories, collections, counts, loose] = await Promise.all([
     supabase.from("categories").select("id, name, slug").order("position"),
-    supabase.from("collections").select("id, name, slug, category_id").order("name"),
+    supabase.from("collections").select("id, name, slug, series, category_id").order("name"),
     supabase.from("collection_counts").select("collection_id, products, live"),
     supabase.from("products").select("id", { count: "exact", head: true }).is("collection_id", null),
   ]);
   if (categories.error || collections.error) throw new Error("The collections couldn't be loaded.");
   const tally = new Map((counts.data ?? []).map((c) => [c.collection_id, c]));
   const without = loose.count ?? 0;
+  const categoryName = new Map(categories.data.map((c) => [c.id, c.name]));
+  const lookAlike = nearDuplicates(
+    collections.data.map((c) => ({ ...c, categoryName: categoryName.get(c.category_id) ?? "" })),
+  );
 
   return (
     <>
@@ -46,6 +51,24 @@ export default async function CollectionsPage() {
             in its editor, or put them all in collections named after them:
           </p>
           <GroupProducts count={without} />
+        </div>
+      )}
+
+      {lookAlike.length > 0 && (
+        <div className={`${styles.message} ${styles.messageError}`} role="status">
+          <p>
+            {lookAlike.length === 1 ? "These names look" : "These pairs of names look"} like one series but don&apos;t link up
+            under &ldquo;Complete the look&rdquo;. If a pair is one series, open one and set its Series to the other&apos;s
+            name. If not, set its Series to its own name and the warning goes away.
+          </p>
+          <ul>
+            {lookAlike.map(([a, b]) => (
+              <li key={`${a.id}/${b.id}`}>
+                <Link href={`/admin/collections/${a.id}`}>{a.name}</Link> ({a.categoryName}) and{" "}
+                <Link href={`/admin/collections/${b.id}`}>{b.name}</Link> ({b.categoryName})
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 
