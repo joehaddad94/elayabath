@@ -74,6 +74,8 @@ export const collectionForm = z.object({
   name: z.string().trim().min(1, "A name is required.").max(80, "A name can be at most 80 characters."),
   slug,
   description: z.string().trim().max(1200, "The description can be at most 1,200 characters."),
+  /** Empty means the series is its name. */
+  series: z.string().trim().max(80, "A series can be at most 80 characters."),
   image_path: z
     .string()
     .regex(/^(?!.*\.\.)[A-Za-z0-9][A-Za-z0-9_./-]*$/, "That photo isn't a stored file.")

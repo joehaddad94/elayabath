@@ -9,7 +9,7 @@ import { requireStaff } from "@/lib/admin/session";
 export type CollectionSaveResult = { ok: true; message: string } | { ok: false; error: string; fields?: Record<string, string> };
 
 /**
- * Saves a collection's name, address, description and photo. Collections
+ * Saves a collection's name, address, description, series and photo. Collections
  * have no draft: the save is live, on every page that shows the collection.
  *
  * A changed address changes the collection page's address; there is no

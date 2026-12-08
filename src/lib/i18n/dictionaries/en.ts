@@ -216,6 +216,11 @@ const en = {
     /** Under a product's name, linking back to its collection. */
     partOf: "Part of the {name} collection",
     others: "Other collections in {category}",
+    /** The section listing the rest of a collection's series. */
+    seriesHeading: "Complete the {series} look",
+    seriesNote: "The same series in other categories, so the whole bathroom can be matched.",
+    /** On a group in that section that shows only some of its products. */
+    seriesViewAll: "View all {n}",
   },
 
   notFound: {

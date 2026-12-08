@@ -305,7 +305,7 @@ export const SITE_PAGES: SitePage[] = [
     slug: "category",
     title: "Category pages",
     path: "/products",
-    intro: "Shared by every category page. A category's own name and description are edited in Categories, and its tile on the Homepage.",
+    intro: "Shared by every category page and the collection pages in them. A category's own name and description are edited in Categories, and its tile on the Homepage.",
     groups: [
       {
         heading: "How to specify",
@@ -313,6 +313,14 @@ export const SITE_PAGES: SitePage[] = [
           text("category.insetLabel", "Small label", 60),
           text("category.insetHeading", "Heading", 120),
           area("category.insetBody", "Text", 800),
+        ],
+      },
+      {
+        heading: "Collection pages: Complete the look",
+        note: "Shown on a collection page when collections in other categories share its series, set in Collections.",
+        items: [
+          text("collection.seriesHeading", "Heading", 80, { hint: "{series} becomes the series name, e.g. FLUX." }),
+          area("collection.seriesNote", "Text under it", 300),
         ],
       },
       {

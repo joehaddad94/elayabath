@@ -24,7 +24,7 @@ interface Product {
 type Form = Omit<CollectionForm, "image_path"> & { image_path: string | null };
 
 /**
- * A collection: its name, web address, description and photo, live when
+ * A collection: its name, web address, description, series and photo, live when
  * saved; and the products in it, each opening its own editor, where a
  * product's collection is chosen.
  */
@@ -202,6 +202,26 @@ export function CollectionEditor({
                 onChange={(e) => set("description", e.target.value)}
               />
               {error("description")}
+            </div>
+          </fieldset>
+
+          <fieldset className={editor.section}>
+            <legend>Series</legend>
+            <p className={editor.hint}>
+              Collections with the same series show on each other&apos;s pages, under &ldquo;Complete the look&rdquo;. Leave it
+              empty to use the name: FLUX in Tapware and FLUX in Showers then link up by themselves. Set it to join a
+              collection whose name differs, such as ALCO to ALCOVE.
+            </p>
+            <div className={editor.field}>
+              <label htmlFor={`${ids}-series`} className={editor.label}>Series</label>
+              <input
+                {...field("series")}
+                className="input"
+                placeholder={form.name}
+                value={form.series}
+                onChange={(e) => set("series", e.target.value)}
+              />
+              {error("series")}
             </div>
           </fieldset>
 

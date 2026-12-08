@@ -1,0 +1,131 @@
+/* A section of its own: the display serif at a size between the hero's and
+   a section label, so it does not read as more of the grid above. */
+.head {
+  max-width: 48rem;
+  margin-bottom: calc(var(--space-8) * 1.5);
+}
+
+.head h2 {
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  line-height: 1.08;
+  margin: 0 0 var(--space-3);
+}
+
+.head p {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 1.02rem;
+  color: color-mix(in srgb, var(--color-text) 80%, transparent);
+}
+
+.group + .group {
+  margin-top: calc(var(--space-8) * 1.5);
+}
+
+.groupHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-6);
+  border-bottom: var(--rule);
+}
+
+/* The category, as the site sets series and labels: Poppins in spaced capitals. */
+.groupHead h3 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.groupHead a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 24px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+/* The whole card is the link. */
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  color: var(--color-text);
+  border: var(--rule);
+  transition: border-color .15s ease, background-color .15s ease;
+}
+
+.card:hover {
+  border-color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  background: color-mix(in srgb, var(--color-text) 4%, transparent);
+}
+
+.card img,
+.noPhoto {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  display: block;
+}
+
+.card img {
+  object-fit: contain;
+  padding: var(--space-4);
+}
+
+.noPhoto {
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 72%, transparent);
+  background: color-mix(in srgb, var(--color-text) 5%, transparent);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-top: var(--rule);
+}
+
+.type {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.sku {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+}
+
